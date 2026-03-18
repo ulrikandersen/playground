@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finite Day</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <h1 class="app-title">Finite Day</h1>
+        <p class="app-date" id="header-date"></p>
+      </div>
+      <button class="park-btn" id="park-btn" disabled>Park the Day</button>
+    </header>
+
+    <main class="layout">
+      <section class="today-view">
+        <h2 class="section-title">Today</h2>
+        <div class="slots" id="today-slots"></div>
+        <p class="capacity-label" id="capacity-label"></p>
+      </section>
+
+      <aside class="open-list">
+        <h2 class="section-title">Open</h2>
+        <div class="open-items" id="open-list"></div>
+        <div class="open-input-wrapper">
+          <input
+            type="text"
+            id="open-input"
+            class="open-input"
+            placeholder="What's on your mind?"
+            autocomplete="off"
+          >
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="park-overlay" hidden>
+    <div class="modal-card" id="park-modal"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

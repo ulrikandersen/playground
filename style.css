@@ -1,0 +1,542 @@
+/* === Reset & Variables === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --text: #2c2c2c;
+  --text-muted: #8a8a8a;
+  --text-light: #b0ada6;
+  --border: #e5e2dc;
+  --border-light: #edeae4;
+  --accent: #7a9e7e;
+  --accent-light: #e8f0e9;
+  --drag-highlight: #f0eddf;
+  --slot-empty-border: #d5d2ca;
+  --overlay: rgba(40, 38, 34, 0.4);
+  --radius: 12px;
+  --transition: 0.2s ease;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* === App Shell === */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* === Header === */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.app-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.app-date {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.park-btn {
+  font-family: inherit;
+  font-size: 0.875rem;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.park-btn:hover:not(:disabled) {
+  background: var(--bg);
+  border-color: var(--text-muted);
+}
+
+.park-btn:disabled {
+  color: var(--text-light);
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* === Layout === */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.section-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+/* === Today View / Slots === */
+.slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.slot-card {
+  position: relative;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  transition: all var(--transition);
+}
+
+.slot-card--empty {
+  border: 2px dashed var(--slot-empty-border);
+  background: transparent;
+  justify-content: center;
+}
+
+.slot-card--empty .slot-empty-label {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  user-select: none;
+}
+
+.slot-card--occupied {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  gap: 0.75rem;
+}
+
+.slot-card--done {
+  background: var(--accent-light);
+  border-color: #c5d9c7;
+}
+
+/* Drag states */
+.slot-card.drag-over {
+  border-color: var(--accent);
+  background: var(--drag-highlight);
+  border-style: solid;
+}
+
+.slot-card--occupied.drag-over .slot-task-title {
+  opacity: 0.4;
+}
+
+/* Slot internals */
+.slot-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  padding: 0;
+  font-size: 0;
+}
+
+.slot-checkbox:hover {
+  border-color: var(--accent);
+}
+
+.slot-card--done .slot-checkbox {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.slot-card--done .slot-checkbox::after {
+  content: "✓";
+  font-size: 12px;
+  color: white;
+  line-height: 1;
+}
+
+.slot-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.slot-task-title {
+  font-size: 1rem;
+  font-weight: 500;
+  transition: opacity var(--transition);
+}
+
+.slot-card--done .slot-task-title {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.slot-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.slot-note-input {
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  background: transparent;
+  width: 100%;
+  padding: 0.2rem 0;
+  margin-top: 0.25rem;
+  outline: none;
+}
+
+.slot-note-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.slot-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.slot-action-btn {
+  font-family: inherit;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  transition: all var(--transition);
+}
+
+.slot-action-btn:hover {
+  color: var(--text);
+  background: var(--bg);
+}
+
+.capacity-label {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* === Open List === */
+.open-list {
+  position: sticky;
+  top: 2rem;
+}
+
+.open-items {
+  display: flex;
+  flex-direction: column;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.open-item {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--border-light);
+  cursor: grab;
+  transition: all var(--transition);
+  gap: 0.5rem;
+}
+
+.open-item:hover {
+  background: var(--drag-highlight);
+}
+
+.open-item.dragging {
+  opacity: 0.4;
+}
+
+.open-item.selected {
+  background: var(--drag-highlight);
+  border-color: var(--accent);
+}
+
+.open-item.just-returned {
+  animation: highlight-return 1.2s ease-out;
+}
+
+@keyframes highlight-return {
+  0% { background: #f5eed6; }
+  100% { background: transparent; }
+}
+
+.open-item-title {
+  flex: 1;
+  font-size: 0.9rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.open-item-delete {
+  font-family: inherit;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.2rem 0.35rem;
+  border-radius: 4px;
+  opacity: 0;
+  transition: all var(--transition);
+}
+
+.open-item:hover .open-item-delete {
+  opacity: 1;
+}
+
+.open-item-delete:hover {
+  color: var(--text);
+  background: var(--border-light);
+}
+
+.open-input-wrapper {
+  margin-top: 0.75rem;
+}
+
+.open-input {
+  font-family: inherit;
+  font-size: 0.9rem;
+  width: 100%;
+  padding: 0.6rem 0.5rem;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  background: transparent;
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.open-input::placeholder {
+  color: var(--text-light);
+}
+
+.open-input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.open-count {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+/* === Slot slide-in animation === */
+@keyframes slotSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slot-card--occupied.just-placed {
+  animation: slotSlideIn 0.25s ease-out;
+}
+
+/* === Park the Day Modal === */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.modal-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 2rem 2.5rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  transform: translateY(8px);
+  transition: transform 0.25s ease;
+}
+
+.modal-overlay.visible .modal-card {
+  transform: translateY(0);
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.modal-progress {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.modal-task {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.modal-task-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.modal-task-status {
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.modal-task-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.modal-action-btn {
+  font-family: inherit;
+  font-size: 0.875rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.modal-action-btn:hover {
+  background: var(--bg);
+  border-color: var(--text-muted);
+}
+
+.modal-action-btn--done {
+  background: var(--accent-light);
+  border-color: #c5d9c7;
+}
+
+.modal-action-btn--done:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* Summary screen */
+.modal-summary {
+  text-align: center;
+}
+
+.modal-summary h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.modal-summary-list {
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.modal-close-btn {
+  font-family: inherit;
+  font-size: 0.875rem;
+  padding: 0.6rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.modal-close-btn:hover {
+  background: var(--bg);
+}
+
+/* === Responsive === */
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .open-list {
+    position: static;
+  }
+
+  .app {
+    padding: 1.5rem 1rem;
+  }
+}

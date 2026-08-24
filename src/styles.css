@@ -1,0 +1,212 @@
+:root {
+  --bg: #12100f;
+  --dots: #2a2724;
+  --human-bg: #1e1b19;
+  --human-border: #4a443e;
+  --human-text: #ece7e0;
+  --agent-border: #5c6b7a;
+  --agent-bg: #1a2028;
+  --agent-text: #b9c6d2;
+  --accent: #d8a657;
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", Inter, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--human-text);
+  overflow: hidden;
+}
+
+.canvas { position: relative; width: 100vw; height: 100vh; }
+
+.react-flow__background path,
+.react-flow__background circle { fill: var(--dots); }
+
+.react-flow__node { cursor: grab; }
+.react-flow__node.dragging { cursor: grabbing; }
+
+/* --- boxes ------------------------------------------------------------- */
+
+.box {
+  position: relative;
+  width: 260px;
+  min-height: 60px;
+  padding: 4px 12px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.box-human {
+  background: var(--human-bg);
+  border: 1px solid var(--human-border);
+  color: var(--human-text);
+}
+
+.box-agent {
+  background: color-mix(in srgb, var(--agent-bg) 82%, transparent);
+  border: 1px dashed var(--agent-border);
+  color: var(--agent-text);
+  opacity: 0.86;
+}
+
+.box-selected {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.box-grip {
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  margin: 0 -12px 4px;
+}
+
+.box-grip span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: #3a352f;
+}
+
+.box-agent .box-grip span { background: #3b4652; }
+.box:hover .box-grip span { background: #6a6157; }
+
+.box-text {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+.box-text::placeholder { color: #6b635b; }
+
+.box-text-agent {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: grab;
+}
+
+.box-tag {
+  position: absolute;
+  right: 10px;
+  bottom: 3px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--agent-border);
+  background: var(--bg);
+  padding: 0 4px;
+}
+
+/* --- chrome ------------------------------------------------------------ */
+
+.hud {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.btn {
+  background: #1e1b19;
+  color: #ded7ce;
+  border: 1px solid var(--human-border);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) { border-color: #6d6459; }
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+.btn.primary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.prompt {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #191614;
+  border: 1px solid var(--human-border);
+  border-radius: 6px;
+  padding: 8px;
+  width: min(620px, calc(100vw - 40px));
+  z-index: 10;
+}
+
+.prompt input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--human-text);
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 6px;
+}
+
+.status {
+  font-size: 11px;
+  color: #8b8177;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status.floating {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(620px, calc(100vw - 40px));
+  z-index: 10;
+}
+
+.empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #6b635b;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.empty span { font-size: 11px; color: #524b44; }
+
+/*
+  React Flow hides a node (inline visibility:hidden) whenever it thinks it needs
+  to re-measure it — which happens on every store update. Chromium silently
+  drops text insertion into a hidden element, so a fast typist loses characters
+  in the box they are typing in. Nothing here depends on the measure pass:
+  positions are explicit and box size comes from this stylesheet.
+*/
+.react-flow__node { visibility: visible !important; }
